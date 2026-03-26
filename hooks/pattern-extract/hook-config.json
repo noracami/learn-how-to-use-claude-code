@@ -1,0 +1,17 @@
+{
+  "_comment": "貼到 settings.json 的 hooks 區段",
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/kerke/side/personal/learn-how-to-use-claude-code/hooks/pattern-extract/review-reminder.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

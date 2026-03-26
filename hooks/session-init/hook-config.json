@@ -1,0 +1,18 @@
+{
+  "_comment": "貼到 ~/.claude/settings.json 或 .claude/settings.json 的 hooks 區段",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /path/to/session-init.sh",
+            "timeout": 10
+          }
+        ],
+        "description": "偵測專案環境（語言、框架、套件管理器）並注入 Claude 上下文"
+      }
+    ]
+  }
+}
