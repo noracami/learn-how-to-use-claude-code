@@ -39,10 +39,16 @@ format_relative() {
   [ "$diff" -lt 0 ] && diff=0
   days=$(( diff / 86400 ))
   hours=$(( (diff % 86400) / 3600 ))
+  minutes=$(( (diff % 3600) / 60 ))
+  seconds=$(( diff % 60 ))
   if [ "$days" -gt 0 ]; then
     echo "${days}d ${hours}h"
+  elif [ "$hours" -gt 0 ]; then
+    echo "${hours}h ${minutes}m"
+  elif [ "$minutes" -gt 0 ]; then
+    echo "${minutes}m ${seconds}s"
   else
-    echo "${hours}h"
+    echo "${seconds}s"
   fi
 }
 
